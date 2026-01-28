@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studi Organisasi Masa Pendudukan Jepang - Kelompok 2 XI-F</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Reset dan Variabel */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --warna-utama: #2A4365;
+            --warna-sekunder: #C53030;
+            --warna-aksen: #2B6CB0;
+            --warna-cahaya: #F7FAFC;
+            --warna-gelap: #1A202C;
+            --warna-hijau: #276749;
+            --warna-kuning: #D69E2E;
+            --warna-coklat: #744210;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            line-height: 1.7;
+            color: #333;
+            background-color: #f8f5f0;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path fill="%23e2e8f0" fill-opacity="0.2" d="M0,0 L100,0 L100,100 L0,100 Z M20,20 L80,20 L80,80 L20,80 Z"/></svg>');
+            padding: 0;
+            margin: 0;
+        }
+
+        /* Container Utama */
+        .container-utama {
+            max-width: 1100px;
+            margin: 0 auto;
+            background-color: white;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+        }
+
+        /* Header dengan sentuhan vintage */
+        .header-kertas {
+            background: linear-gradient(135deg, var(--warna-utama) 0%, var(--warna-gelap) 100%);
+            color: white;
+            padding: 2.5rem 2rem;
+            position: relative;
+            text-align: center;
+            border-bottom: 8px solid var(--warna-sekunder);
+        }
+
+        .header-kertas::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><path fill="none" stroke="white" stroke-width="0.5" opacity="0.1" d="M0,0 L200,200 M200,0 L0,200"/></svg>');
+        }
+
+        .judul-utama {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            position: relative;
+            display: inline-block;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .judul-utama::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 25%;
+            width: 50%;
+            height: 3px;
+            background-color: var(--warna-sekunder);
+        }
+
+        .sub-judul {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-top: 1.2rem;
+            font-weight: 300;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .badge-periode {
+            display: inline-block;
+            background-color: var(--warna-sekunder);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 600;
+            margin-top: 1.5rem;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 10px rgba(197, 48, 48, 0.3);
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        /* Kotak kelompok - posisi strategis */
+        .kotak-kelompok {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: white;
+            z-index: 10;
+        }
+
+        /* Navigasi dengan gaya lebih organik */
+        .navigasi-menu {
+            display: flex;
+            background-color: var(--warna-cahaya);
+            border-bottom: 3px solid var(--warna-aksen);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            flex-wrap: wrap;
+        }
+
+        .tombol-menu {
+            flex: 1;
+            min-width: 150px;
+            text-align: center;
+            padding: 1.2rem 0.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            color: var(--warna-gelap);
+            border-right: 1px solid #E2E8F0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tombol-menu:last-child {
+            border-right: none;
+        }
+
+        .tombol-menu:hover {
+            background-color: rgba(43, 108, 176, 0.08);
+            color: var(--warna-aksen);
+        }
+
+        .tombol-menu.aktif {
+            background-color: var(--warna-aksen);
+            color: white;
+            box-shadow: 0 4px 8px rgba(43, 108, 176, 0.2);
+        }
+
+        .tombol-menu i {
+            margin-right: 8px;
+            font-size: 1.1rem;
+        }
+
+        /* Konten utama */
+        .area-konten {
+            padding: 2.5rem;
+        }
+
+        .isi-menu {
+            display: none;
+            animation: munculHalus 0.7s ease;
+        }
+
+        @keyframes munculHalus {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .isi-menu.aktif {
+            display: block;
+        }
+
+        .judul-bagian {
+            color: var(--warna-utama);
+            border-left: 6px solid var(--warna-sekunder);
+            padding-left: 1.2rem;
+            margin: 2.5rem 0 1.5rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+
+        /* Kartu dengan efek kertas tua */
+        .kartu-info {
+            background-color: white;
+            border-radius: 8px;
+            padding: 1.8rem;
+            margin-bottom: 1.8rem;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.06);
+            border: 1px solid #E2E8F0;
+            border-top: 4px solid var(--warna-aksen);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .kartu-info:hover {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .kartu-info::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(to right, var(--warna-sekunder), var(--warna-aksen));
+            border-radius: 8px 8px 0 0;
+        }
+
+        .judul-kartu {
+            color: var(--warna-utama);
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .judul-kartu i {
+            margin-right: 10px;
+            color: var(--warna-sekunder);
+        }
+
+        /* Grid informasi */
+        .grid-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.2rem;
+            margin: 1.5rem 0;
+        }
+
+        .item-info {
+            background-color: #F7FAFC;
+            padding: 1.2rem;
+            border-radius: 6px;
+            border-left: 4px solid var(--warna-kuning);
+            transition: all 0.3s ease;
+        }
+
+        .item-info:hover {
+            background-color: #EDF2F7;
+            transform: translateX(5px);
+        }
+
+        .label-info {
+            font-weight: 700;
+            color: var(--warna-gelap);
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        /* Timeline dengan sentuhan vintage */
+        .garis-waktu {
+            position: relative;
+            padding-left: 2.5rem;
+            margin: 2rem 0;
+        }
+
+        .garis-waktu::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: var(--warna-coklat);
+            border-radius: 2px;
+        }
+
+        .item-waktu {
+            position: relative;
+            margin-bottom: 1.8rem;
+            padding-left: 1.5rem;
+        }
+
+        .item-waktu::before {
+            content: '';
+            position: absolute;
+            left: -2.6rem;
+            top: 5px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background-color: var(--warna-sekunder);
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px var(--warna-sekunder);
+        }
+
+        .tanggal-waktu {
+            font-weight: 700;
+            color: var(--warna-sekunder);
+            display: block;
+            margin-bottom: 0.5rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Tabel perbandingan */
+        .wadah-tabel {
+            overflow-x: auto;
+            margin: 2rem 0;
+            border-radius: 8px;
+            border: 1px solid #E2E8F0;
+        }
+
+        .tabel-perbandingan {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+
+        .tabel-perbandingan th {
+            background-color: var(--warna-utama);
+            color: white;
+            padding: 1.2rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .tabel-perbandingan td {
+            padding: 1rem 1.2rem;
+            border-bottom: 1px solid #E2E8F0;
+        }
+
+        .tabel-perbandingan tr:nth-child(even) {
+            background-color: #F8FAFC;
+        }
+
+        .tabel-perbandingan tr:hover {
+            background-color: #EBF8FF;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin: 0.2rem;
+        }
+
+        .badge-jepang {
+            background-color: #FED7D7;
+            color: #9B2C2C;
+        }
+
+        .badge-indonesia {
+            background-color: #C6F6D5;
+            color: #22543D;
+        }
+
+        .badge-netral {
+            background-color: #BEE3F8;
+            color: #2A4365;
+        }
+
+        /* Kotak kesimpulan */
+        .kotak-kesimpulan {
+            background: linear-gradient(135deg, var(--warna-utama) 0%, var(--warna-gelap) 100%);
+            color: white;
+            padding: 2.5rem;
+            border-radius: 8px;
+            margin-top: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .kotak-kesimpulan::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120"><text x="10" y="100" font-family="Playfair Display" font-size="100" fill="white" opacity="0.05">史</text></svg>');
+            background-repeat: repeat;
+        }
+
+        .judul-kesimpulan {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1.2rem;
+            position: relative;
+        }
+
+        /* Footer - DIUBAH SESUAI PERMINTAAN */
+        .footer {
+            text-align: center;
+            padding: 1.8rem;
+            background-color: var(--warna-gelap);
+            color: white;
+            border-top: 5px solid var(--warna-aksen);
+            font-size: 0.9rem;
+        }
+
+        .footer p {
+            margin-bottom: 0.8rem;
+        }
+
+        .highlight {
+            background-color: #FFF9C4;
+            padding: 0.2rem 0.5rem;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+
+        /* Tanda tangan kelompok - tambahan */
+        .tanda-tangan {
+            text-align: right;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px dashed #CBD5E0;
+            font-style: italic;
+            color: #4A5568;
+            font-size: 0.9rem;
+        }
+
+        .tanda-tangan span {
+            font-weight: 600;
+            color: var(--warna-utama);
+        }
+
+        /* Responsif */
+        @media (max-width: 992px) {
+            .judul-utama {
+                font-size: 2rem;
+            }
+            
+            .area-konten {
+                padding: 1.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-kertas {
+                padding: 2rem 1.5rem;
+            }
+            
+            .judul-utama {
+                font-size: 1.8rem;
+            }
+            
+            .navigasi-menu {
+                flex-direction: column;
+            }
+            
+            .tombol-menu {
+                min-width: 100%;
+                border-right: none;
+                border-bottom: 1px solid #E2E8F0;
+            }
+            
+            .kotak-kelompok {
+                position: relative;
+                top: 0;
+                right: 0;
+                margin: 1rem auto;
+                width: fit-content;
+            }
+            
+            .grid-info {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-kertas {
+                padding: 1.5rem 1rem;
+            }
+            
+            .judul-utama {
+                font-size: 1.6rem;
+            }
+            
+            .badge-periode {
+                font-size: 0.9rem;
+                padding: 0.4rem 1.2rem;
+            }
+            
+            .judul-bagian {
+                font-size: 1.5rem;
+            }
+            
+            .area-konten {
+                padding: 1.2rem;
+            }
+            
+            .footer {
+                padding: 1.2rem;
+            }
+        }
+
+        /* Efek kertas bekas */
+        .container-utama::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(90deg, transparent 98%, rgba(0,0,0,0.03) 98%),
+                linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px);
+            background-size: 20px 20px;
+            pointer-events: none;
+            opacity: 0.3;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- Tanda Kelompok (versi kecil) -->
+    <div style="position: fixed; bottom: 10px; left: 10px; background-color: rgba(42, 67, 101, 0.9); color: white; padding: 0.4rem 0.8rem; border-radius: 4px; font-size: 0.8rem; z-index: 1000; font-weight: 600; box-shadow: 0 2px 5px rgba(0,0,0,0.2);">
+        <i class="fas fa-users"></i> Kelompok 2 XI-F
+    </div>
+
+    <div class="container-utama">
+        <!-- Header -->
+        <div class="header-kertas">
+            <div class="kotak-kelompok">
+                <i class="fas fa-user-friends"></i> Disusun oleh: Kelompok 2
+            </div>
+            
+            <h1 class="judul-utama">
+                <i class="fas fa-landmark"></i> Organisasi Masa Pendudukan Jepang
+            </h1>
+            <p class="sub-judul">
+                Analisis Perkembangan Gerakan 3A, Putera, dan Jawa Hokokai sebagai Wadah Perjuangan dan Alat Propaganda (1942-1945)
+            </p>
+            <div class="badge-periode">Periode Pendudukan Jepang di Indonesia</div>
+        </div>
+
+        <!-- Navigasi -->
+        <div class="navigasi-menu">
+            <div class="tombol-menu aktif" data-menu="overview">
+                <i class="fas fa-book-open"></i> Overview
+            </div>
+            <div class="tombol-menu" data-menu="gerakan3a">
+                <i class="fas fa-flag"></i> Gerakan 3A
+            </div>
+            <div class="tombol-menu" data-menu="putera">
+                <i class="fas fa-users"></i> Putera
+            </div>
+            <div class="tombol-menu" data-menu="jawahokokai">
+                <i class="fas fa-hands-helping"></i> Jawa Hokokai
+            </div>
+            <div class="tombol-menu" data-menu="perbandingan">
+                <i class="fas fa-balance-scale"></i> Analisis
+            </div>
+        </div>
+
+        <!-- Konten -->
+        <div class="area-konten">
+            <!-- Tab 1: Overview -->
+            <div id="overview" class="isi-menu aktif">
+                <h2 class="judul-bagian">
+                    <i class="fas fa-map"></i> Latar Belakang Historis
+                </h2>
+                
+                <div class="kartu-info">
+                    <h3 class="judul-kartu">
+                        <i class="fas fa-history"></i> Konteks Pendudukan Jepang
+                    </h3>
+                    <p>
+                        Pendudukan Jepang di Indonesia (1942–1945) menjadi babak penting dalam perjalanan sejarah bangsa. 
+                        Setelah berhasil mengusir Belanda, Jepang tidak hanya mengambil alih kekuasaan, tetapi juga 
+                        melakukan transformasi sosial-politik secara intensif. Janji "<span class="highlight">Kemakmuran Bersama Asia Timur Raya</span>" 
+                        yang digaungkan ternyata berbanding terbalik dengan realita eksploitasi yang dilakukan.
+                    </p>
+                    <p>
+                        <strong>Catatan penting:</strong> Periode ini menunjukkan bagaimana rakyat Indonesia berada di antara 
+                        dua kepentingan besar: tekanan Jepang di satu sisi dan cita-cita kemerdekaan di sisi lain.
+                    </p>
+                    
+                    <div class="garis-waktu">
+                        <div class="item-waktu">
+                            <span class="tanggal-waktu">Maret 1942</span>
+                            Jepang menguasai Indonesia dan membubarkan semua organisasi pergerakan nasional warisan Belanda.
+                        </div>
+                        <div class="item-waktu">
+                            <span class="tanggal-waktu">Awal 1942</span>
+                            Fase "penjinakan" dengan propaganda lunak melalui Gerakan 3A untuk menarik simpati rakyat.
+                        </div>
+                        <div class="item-waktu">
+                            <span class="tanggal-waktu">1943</span>
+                            Munculnya perlawanan rakyat membuat Jepang mengubah taktik dengan melibatkan tokoh nasional via Putera.
+                        </div>
+                        <div class="item-waktu">
+                            <span class="tanggal-waktu">1944</span>
+                            Jepang terdesak dalam perang, sehingga kebijakan berubah represif dengan Jawa Hokokai.
+                        </div>
+                        <div class="item-waktu">
+                            <span class="tanggal-waktu">1945</span>
+                            Kekalahan Jepang semakin jelas, organisasi bentukan Jepang kehilangan relevansi.
+                        </div>
+                    </div>
+                    
+                    <div class="grid-info">
+                        <div class="item-info">
+                            <span class="label-info">Tujuan Utama Jepang:</span>
+                            Mobilisasi sumber daya manusia dan alam untuk mendukung Perang Asia Timur Raya
+                        </div>
+                        <div class="item-info">
+                            <span class="label-info">Strategi Indonesia:</span>
+                            Memanfaatkan organisasi bentukan Jepang untuk tujuan nasional dengan strategi "masuk untuk kuasai"
+                            </div>
+                            <div class="item-info">
+                            <span class="label-info">Kondisi Rakyat:</span>
+                            Terjepit antara eksploitasi Jepang dan cita-cita kemerdekaan yang semakin menguat
+                            </div>
+                            </div>
+                            </div>
+                            
+                            <h2 class="judul-bagian">
+                            <i class="fas fa-bullseye"></i> Tujuan Pembentukan Organisasi
+                            </h2>
+                            
+                            <div class="kartu-info">
+                            <p>
+                            Jepang membentuk organisasi sosial kemasyarakatan dengan <span class="highlight">tiga tujuan utama</span> 
+                            yang berkembang seiring perubahan situasi perang:
+                            </p>
+                            
+                            <div class="grid-info">
+                            <div class="item-info">
+                            <span class="label-info"><i class="fas fa-microphone-alt"></i> Propaganda</span>
+                            Menyebarkan ideologi Hakko Ichiu (Dunia Satu Keluarga) di bawah pimpinan Jepang untuk mendapatkan legitimasi
+                            </div>
+                            <div class="item-info">
+                            <span class="label-info"><i class="fas fa-people-carry"></i> Mobilisasi</span>
+                            Menggerakkan massa untuk mendukung usaha perang Jepang baik secara sukarela maupun paksa
+                            </div>
+                            <div class="item-info">
+                            <span class="label-info"><i class="fas fa-shield-alt"></i> Kontrol Sosial</span>
+                            Mengawasi dan mengendalikan masyarakat melalui struktur organisasi yang terpusat dan terorganisir
+                            </div>
+                            </div>
+                            
+                            <p>
+                            Namun, <span class="highlight">tokoh nasional Indonesia</span> memiliki strategi tersendiri. Mereka melihat 
+                            organisasi-organisasi ini sebagai celah untuk:
+                            </p>
+                            <ul style="padding-left: 1.8rem; margin: 1.2rem 0; color: #4A5568;">
+                            <li>Melatih kader-kader bangsa dalam berorganisasi</li>
+                            <li>Menyebarkan semangat nasionalisme dengan cara yang halus</li>
+                            <li>Mempersiapkan infrastruktur pemerintahan pasca-kemerdekaan</li>
+                            <li>Mengumpulkan massa yang telah tersadar secara politik</li>
+                            </ul>
+                            </div>
+                            
+                            <div class="tanda-tangan">
+                            Dikaji dan dianalisis oleh: <span>Kelompok 2 XI-F</span>
+                            </div>
+                            </div>
+                            
+                            <!-- Tab 2: Gerakan 3A -->
+                            <div id="gerakan3a" class="isi-menu">
+                            <h2 class="judul-bagian">
+                            <i class="fas fa-flag"></i> Gerakan Tiga A (3A Movement)
+                            </h2>
+                            
+                            <div class="kartu-info">
+                            <h3 class="judul-kartu">
+                            <i class="fas fa-info-circle"></i> Informasi Dasar
+                            </h3>
+                            <div class="grid-info">
+                            <div class="item-info">
+                            <span class="label-info">Tanggal Berdiri</span>
+                            29 April 1942
+                            </div>
+                            <div class="item-info">
+                            <span class="label-info">Masa Berlaku</span>
+                            April - Desember 1942 (hanya 8 bulan)
+                            </div>
+                            <div class="item-info">
+                            <span class="label-info">Karakter Organisasi</span>
+                            <span class="badge badge-jepang">Organisasi Propaganda Murni</span>
+                            </div>
+                            </div>
+                            </div>
+                            
+                            <div class="kartu-info">
+                            <h3 class="judul-kartu">
+                            <i class="fas fa-users"></i> Tokoh Penting
+                            </h3>
+                            <p>
+                            Gerakan 3A didominasi oleh tokoh Jepang dengan sedikit keterlibatan tokoh Indonesia:
+                            </p>
+                            <div class="grid-info">
+                            <div class="item-info">
+                            <span class="label-info">Dari Pihak Jepang</span>
+                            <strong>Hitoshi Shimizu</strong> - Kepala Sendenbu (Departemen Propaganda) yang menjadi motor utama gerakan
+                            </div>
+                            <div class="item-info">
+                            <span class="label-info">Dari Pihak Indonesia</span>
+                            <strong>Mr. Syamsuddin (Raden Syamsuddin)</strong> - Figur simbolis sebagai ketua nominal tanpa pengaruh signifikan
+                            </div>
+                            </div>
+                            <p style="margin-top: 1rem; font-style: italic; color: #718096;">
+                            <i class="fas fa-exclamation-circle"></i> Catatan: Gerakan 3A tidak melibatkan tokoh nasionalis utama seperti Soekarno atau Hatta, sehingga kurang mendapat simpati rakyat.
+                            </p>
+                            </div>
+                            
+                            <div class="kartu-info">
+                            <h3 class="judul-kartu">
+                            <i class="fas fa-bullhorn"></i> Slogan dan Makna
+                            </h3>
+                            <p>
+                            Nama "Tiga A" berasal dari tiga slogan propaganda Jepang yang dibuat sederhana agar mudah diingat:
+                            </p>
+                            
+                            <div style="background-color: #F0F4F8; padding: 1.5rem; border-radius: 8px; margin: 1.5rem 0; border-left: 4px solid var(--warna-sekunder);">
+                            <div style="display: flex; align-items: flex-start; margin-bottom: 1.2rem;">
+                            <div style="background-color: var(--warna-sekunder); color: white; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-right: 1rem; flex-shrink: 0;">A</div>
+                            <div>
+                            <strong style="color: var(--warna-utama);">Nippon Cahaya Asia</strong><br>
+                            Jepang diposisikan sebagai pencerah atau pembawa peradaban baru bagi bangsa-bangsa Asia
+                            </div>
+                            </div>
+                            
+                            <div style="display: flex; align-items: flex-start; margin-bottom: 1.2rem;">
+                            <div style="background-color: var(--warna-sekunder); color: white; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-right: 1rem; flex-shrink: 0;">A</div>
+                            <div>
+                            <strong style="color: var(--warna-utama);">Nippon Pelindung Asia</strong><br>
+                            Jepang mengklaim sebagai pelindung Asia dari imperialisme Barat
+                            </div>
+                            </div>
+                            
+                            <div style="display: flex; align-items: flex-start;">
+                            <div style="background-color: var(--warna-sekunder); color: white; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-right: 1rem; flex-shrink: 0;">A</div>
+                            <div>
+                            <strong style="color: var(--warna-utama);">Nippon Pemimpin Asia</strong><br>
+                            Jepang menempatkan diri sebagai pemimpin gerakan Pan-Asia
+                            </div>
+                            </div>
+                            </div>
+                            </div>
+                            
+                            <div class="kartu-info">
+                            <h3 class="judul-kartu">
+                            <i class="fas fa-exclamation-triangle"></i> Kelemahan dan Pembubaran
+                            </h3>
+                            <p><strong>Alasan kegagalan Gerakan 3A:</strong></p>
+                            <ul style="padding-left: 1.8rem; margin-top: 0.8rem; color: #4A5568;">
+                            <li>Terlalu <span class="highlight">Jepang-sentris</span> tanpa melibatkan tokoh nasional populer</li>
+                            <li>Rakyat tidak merasakan manfaat nyata dari organisasi ini</li>
+                            <li>Propaganda terlalu transparan dan mudah dibaca sebagai alat kontrol</li>
+                            <li>Minimnya partisipasi dari kalangan intelektual dan pemuda terdidik</li>
+                            </ul>
+                            <p style="margin-top: 1.2rem; padding: 1rem; background-color: #FFF5F5; border-radius: 6px; border-left: 4px solid #FC8181;">
+                            <strong>Pembubaran:</strong> Desember 1942, hanya bertahan 8 bulan. Jepang menyadari strategi ini gagal dan menggantinya dengan pendekatan yang lebih cerdas melalui Putera.
+                            </p>
+                            </div>
+                            
+                            <div class="tanda-tangan">
+                            Analisis Gerakan 3A oleh: <span>Kelompok 2 XI-F</span>
+                            </div>
+                            </div>
+                            
+                            <!-- Tab 3: Putera -->
+                            <div id="putera" class="isi-menu">
+                            <h2 class="judul-bagian">
+                            <i class="fas fa-users"></i> Putera (Pusat Tenaga Rakyat)
+                            </h2>
+                            
+                            <div class="kartu-info">
+                            <h3 class="judul-kartu">
+                            <i class="fas fa-info-circle"></i> Informasi Dasar
+                            </h3>
+                            <div class="grid-info">
+                            <div class="item-info">
+                            <span class="label-info">Tanggal Berdiri</span>
+                            16 April 1943
+                            </div>
+                            <div class="item-info">
+                            <span class="label-info">Masa Berlaku</span>
+                            April 1943 - Januari 1944 (9 bulan)
+                            </div>
+                            <div class="item-info">
+                            <span class="label-info">Karakter Organisasi</span>
+                            <span class="badge badge-indonesia">Kemitraan Strategis</span>
+                            </div>
+                            </div>
+                            </div>
+                            
+                            <div class="kartu-info">
+                            <h3 class="judul-kartu">
+                            <i class="fas fa-user-friends"></i> Empat Serangkai
+                            </h3>
+                            <p>
+                            Keberhasilan relatif Putera tidak lepas dari kepemimpinan empat tokoh nasional terkemuka yang dijuluki "Empat Serangkai":
+                            </p>
+                            
+                            <div class="grid-info">
+                            <div class="item-info">
+                            <span class="label-info"><strong>Soekarno</strong></span>
+                            Orator ulung, simbol perjuangan rakyat, mampu memobilisasi massa dengan pidato-pidato nasionalisnya
+                            </div>
+                            <div class="item-info">
+                            <span class="label-info"><strong>Mohammad Hatta</strong></span>
+                            Pemikir strategis, ahli ekonomi, memberikan dasar pemikiran untuk perjuangan yang lebih terarah
+                            </div>
+                            <div class="item-info">
+                            <span class="label-info"><strong>Ki Hajar Dewantara</strong></span>
+                            Ahli pendidikan, pendiri Taman Siswa, membawa visi pendidikan nasional ke dalam organisasi
+                            </div>
+                            <div class="item-info">
+                            <span class="label-info"><strong>Mas Mansyur</strong></span>
+                            Tokoh Muhammadiyah, pemimpin agama, menghubungkan perjuangan nasional dengan nilai-nilai keagamaan
+                            </div>
+                            </div>
+                            </div>
+                            
+                            <div class="kartu-info">
+                            <h3 class="judul-kartu">
+                            <i class="fas fa-bullseye"></i> Dua Sisi Tujuan yang Berbeda
+                            </h3>
+                            
+                            <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; margin: 1.5rem 0;">
+                            <div style="flex: 1; min-width: 250px; background-color: #FEF2F2; padding: 1.5rem; border-radius: 8px; border-left: 4px solid #F56565;">
+                            <h4 style="color: #C53030; margin-bottom: 0.8rem; font-family: 'Playfair Display', serif;">
+                            <i class="fas fa-flag"></i> Tujuan Jepang
+                            </h4>
+                            <ul style="padding-left: 1.5rem; color: #744210;">
+                            <li>Memanfaatkan pengaruh tokoh nasional untuk mobilisasi massa</li>
+                            <li>Menggalang dukungan untuk Perang Asia Timur Raya</li>
+                            <li>Menyebarkan ideologi <em>Hakko Ichiu</em> secara lebih halus</li>
+                            <li>Mencegah munculnya perlawanan rakyat dengan memberi ruang semu</li>
+                            </ul>
+                            </div>
+                            
+                            <div style="flex: 1; min-width: 250px; background-color: #F0FFF4; padding: 1.5rem; border-radius: 8px; border-left: 4px solid #48BB78;">
+                            <h4 style="color: #276749; margin-bottom: 0.8rem; font-family: 'Playfair Display', serif;">
+                            <i class="fas fa-fist-raised"></i> Tujuan Indonesia
+                            </h4>
+                            <ul style="padding-left: 1.5rem; color: #276749;">
+                            <li>Mempertahankan kesadaran nasional di tengah tekanan Jepang</li>
+                            <li>Melatih kader-kader bangsa dalam berorganisasi modern</li>
+                            <li>Mempersiapkan infrastruktur pemerintahan masa depan</li>
+                            <li>Menggunakan platform resmi untuk penyadaran politik rakyat</li>
+                            </ul>
+                            </div>
+                            </div>
+                            
+                            <p style="margin-top: 1.5rem; font-style: italic; color: #4A5568; padding: 1rem; background-color: #EBF8FF; border-radius: 6px;">
+                            <i class="fas fa-lightbulb"></i> <strong>Analisis:</strong> Putera menjadi contoh klasik bagaimana organisasi bentukan penjajah justru dimanfaatkan untuk kepentingan perjuangan nasional.
+                            </p>
+                            </div>
+                            
+                            <div class="kartu-info">
+                            <h3 class="judul-kartu">
+                            <i class="fas fa-ban"></i> Pembubaran Putera
+                            </h3>
+                            <p><strong>Alasan Jepang membubarkan Putera:</strong></p>
+                            <ul style="padding-left: 1.8rem; margin-top: 0.8rem; color: #4A5568;">
+                            <li>Jepang sadar Putera justru <span class="highlight">menguatkan nasionalisme Indonesia</span> ketimbang mendukung Jepang</li>
+                            <li>Aktivitas organisasi mulai di luar kontrol Sendenbu (Departemen Propaganda)</li>
+                            <li>Perkembangan perang membutuhkan mobilisasi yang lebih ketat dan terpusat</li>
+                            <li>Munculnya ketidakpercayaan terhadap loyalitas tokoh nasional</li>
+                            </ul>
+                            <p style="margin-top: 1.2rem; padding: 1rem; background-color: #E6FFFA; border-radius: 6px;">
+                            <strong>Tanggal pembubaran:</strong> 1 Januari 1944. Putera digantikan oleh Jawa Hokokai yang lebih represif dan terkontrol ketat.
+                            </p>
+                            </div>
+                            
+                            <div class="tanda-tangan">
+                            Kajian Putera oleh: <span>Kelompok 2 XI-F</span>
+                            </div>
+                            </div>
+                            
+                            <!-- Tab 4: Jawa Hokokai -->
+                            <div id="jawahokokai" class="isi-menu">
+                            <h2 class="judul-bagian">
+                            <i class="fas fa-hands-helping"></i> Jawa Hokokai (Himpunan Kebaktian Jawa)
+                            </h2>
+                            
+                            <div class="kartu-info">
+                            <h3 class="judul-kartu">
+                            <i class="fas fa-info-circle"></i> Konteks Pembentukan
+                            </h3>
+                            <p>
+                            Jawa Hokokai dibentuk dalam situasi <span class="highlight">kritis bagi Jepang</span> pada tahap akhir pendudukannya:
+                            </p>
+                            <ul style="padding-left: 1.8rem; margin-top: 1rem; color: #4A5568;">
+                            <li>Kekalahan Jepang di berbagai front Perang Asia Timur Raya semakin nyata</li>
+                            <li>Serangan Sekutu semakin mendekati wilayah Indonesia, khususnya setelah jatuhnya Papua</li>
+                            <li>Kebutuhan mendesak akan sumber daya manusia dan material untuk mempertahankan diri</li>
+                            <li>Kegagalan organisasi sebelumnya (3A dan Putera) dalam melakukan mobilisasi total</li>
+                            </ul>
+                            <p style="margin-top: 1.5rem; padding: 1rem; background-color: #FAF5FF; border-radius: 6px; border-left: 4px solid #9F7AEA;">
+                            <strong>Tanggal berdiri:</strong> 8 Januari 1944. Organisasi ini menjadi bentuk keputusasaan Jepang yang sudah terdesak.
+                            </p>
+                            </div>
+                            
+                            <div class="kartu-info">
+                            <h3 class="judul-kartu">
+                            <i class="fas fa-sitemap"></i> Struktur Organisasi yang Ketat
+                            </h3>
+                            <p>
+                            Jawa Hokokai memiliki struktur yang <span class="highlight">sangat hierarkis dan terpusat</span>, mencerminkan pendekatan militeristik Jepang:
+                            </p>
+                            
+                            <div style="background-color: #F7FAFC; padding: 1.5rem; border-radius: 8px; margin: 1.5rem 0; border: 1px solid #E2E8F0;">
+                            <div style="text-align: center; font-weight: bold; background-color: var(--warna-utama); color: white; padding: 0.8rem; border-radius: 6px; margin-bottom: 1.2rem; font-family: 'Playfair Display', serif;">
+                            <i class="fas fa-crown"></i> Gunseikan (Pemerintah Militer Jepang)
+                            </div>
+                            
+                            <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem;">
+                            <div style="background-color: #EBF8FF; padding: 1rem; border-radius: 6px; flex: 1; min-width: 180px; text-align: center; border: 1px solid #BEE3F8;">
+                            <strong style="color: var(--warna-aksen);">Kyoiku Hokokai</strong><br>
+                            <small style="color: #4A5568;">Organisasi Guru</small>
+                            </div>
+                            <div style="background-color: #EBF8FF; padding: 1rem; border-radius: 6px; flex: 1; min-width: 180px; text-align: center; border: 1px solid #BEE3F8;">
+                            <strong style="color: var(--warna-aksen);">Izi Hokokai</strong><br>
+                            <small style="color: #4A5568;">Organisasi Dokter</small>
+                            </div>
+                            <div style="background-color: #EBF8FF; padding: 1rem; border-radius: 6px; flex: 1; min-width: 180px; text-align: center; border: 1px solid #BEE3F8;">
+                            <strong style="color: var(--warna-aksen);">Fujinkai</strong><br>
+                            <small style="color: #4A5568;">Organisasi Wanita</small>
+                            </div>
+                            </div>
+                            
+                            <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem;">
+                            <div style="background-color: #F0FFF4; padding: 1rem; border-radius: 6px; flex: 1; min-width: 180px; text-align: center; border: 1px solid #C6F6D5;">
+                            <strong style="color: var(--warna-hijau);">Keimin Bunka Shidosho</strong><br>
+                            <small style="color: #4A5568;">Pusat Kebudayaan</small>
+                            </div>
+                            <div style="background-color: #F0FFF4; padding: 1rem; border-radius: 6px; flex: 1; min-width: 180px; text-align: center; border: 1px solid #C6F6D5;">
+                            <strong style="color: var(--warna-hijau);">Boei Engokai</strong><br>
+                            <small style="color: #4A5568;">Dukungan Pertahanan</small>
+                            </div>
+                            <div style="background-color: #F0FFF4; padding: 1rem; border-radius: 6px; flex: 1; min-width: 180px; text-align: center; border: 1px solid #C6F6D5;">
+                            <strong style="color: var(--warna-hijau);">Hokokai Perusahaan</strong><br>
+                            <small style="color: #4A5568;">Organisasi Profesi</small>
+                            </div>
+                            </div>
+                            </div>
+                            </div>
+                            
+                            <div class="kartu-info">
+                            <h3 class="judul-kartu">
+                            <i class="fas fa-tasks"></i> Eksploitasi Sumber Daya
+                            </h3>
+                            <p>
+                            Jawa Hokokai menjadi alat utama Jepang untuk <span class="highlight">menguras sumber daya Indonesia</span> demi mempertahankan posisinya:
+                            </p>
+                            
+                            <div class="grid-info">
+                            <div class="item-info">
+                            <span class="label-info"><i class="fas fa-seedling"></i> Padi dan Beras</span>
+                            Sistem wajib serah padi dengan kewajiban yang memberatkan petani, menyebabkan kelaparan di banyak daerah
+                            </div>
+                            <div class="item-info">
+                            <span class="label-info"><i class="fas fa-industry"></i> Besi Tua</span>
+                            Pengumpulan logam untuk industri perang, termasuk penyitaan benda-benda berharga milik rakyat
+                            </div>
+                            <div class="item-info">
+                            <span class="label-info"><i class="fas fa-oil-can"></i> Minyak Jarak</span>
+                            Penanaman massal jarak untuk pelumas mesin perang, mengurangi lahan pertanian pangan
+                            </div>
+                            <div class="item-info">
+                            <span class="label-info"><i class="fas fa-hard-hat"></i> Tenaga Kerja</span>
+                            Mobilisasi <em>romusha</em> untuk proyek-proyek militer dengan kondisi kerja yang menyiksa
+                            </div>
+                            </div>
+                            
+                            <p style="margin-top: 1.5rem; padding: 1rem; background-color: #FFF5F5; border-radius: 6px; border-left: 4px solid #FC8181;">
+                            <strong>Dampak pada rakyat:</strong> Kelaparan, kemiskinan, dan penderitaan massal. Periode Jawa Hokokai menjadi masa paling sulit selama pendudukan Jepang.
+                            </p>
+                            </div>
+                            
+                            <div class="tanda-tangan">
+                            Analisis Jawa Hokokai oleh: <span>Kelompok 2 XI-F</span>
+                            </div>
+                            </div>
+                            
+                            <!-- Tab 5: Analisis -->
+                            <div id="perbandingan" class="isi-menu">
+                            <h2 class="judul-bagian">
+                            <i class="fas fa-chart-bar"></i> Analisis Perbandingan
+                            </h2>
+                            
+                            <div class="kartu-info">
+                            <h3 class="judul-kartu">
+                            <i class="fas fa-balance-scale"></i> Tabel Perbandingan Organisasi
+                            </h3>
+                            
+                            <div class="wadah-tabel">
+                            <table class="tabel-perbandingan">
+                            <thead>
+                            <tr>
+                            <th>Aspek</th>
+                            <th>Gerakan 3A</th>
+                            <th>Putera</th>
+                            <th>Jawa Hokokai</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr>
+                            <td><strong>Periode</strong></td>
+                            <td>Apri 1942 - Des 1942</td>
+                            <td>Apri 1943 - Jan 1944</td>
+                            <td>Jan 1944 - Agu 1945</td>
+                            </tr>
+                            <tr>
+                            <td><strong>Strategi Jepang</strong></td>
+                            <td>Propaganda lunak, pencitraan</td>
+                            <td>Kemitraan dengan elit nasional</td>
+                            <td>Kontrol ketat, mobilisasi total</td>
+                            </tr>
+                            <tr>
+                            <td><strong>Keterlibatan Tokoh Nasional</strong></td>
+                            <td><span class="badge badge-jepang">Minimal</span></td>
+                            <td><span class="badge badge-indonesia">Intensif</span></td>
+                            <td><span class="badge badge-netral">Terbatas & Terkontrol</span></td>
+                            </tr>
+                            <tr>
+                            <td><strong>Respon Rakyat</strong></td>
+                            <td>Apatis, tidak tertarik</td>
+                            <td>Antusias, semangat nasional</td>
+                            <td>Takut, terpaksa, menderita</td>
+                            </tr>
+                            <tr>
+                            <td><strong>Kontribusi untuk Indonesia</strong></td>
+                            <td>Pengenalan organisasi modern</td>
+                            <td>Pelatihan kader, kesadaran nasional</td>
+                            <td>Pengalaman organisasi massal</td>
+                            </tr>
+                            <tr>
+                            <td><strong>Eksploitasi oleh Jepang</strong></td>
+                            <td>Propaganda ideologis</td>
+                            <td>Legitimasi pemerintahan</td>
+                            <td>Sumber daya manusia & material</td>
+                            </tr>
+                            <tr>
+                            <td><strong>Faktor Pembubaran</strong></td>
+                            <td>Gagal mencapai target propaganda</td>
+                            <td>Terlalu menguntungkan Indonesia</td>
+                            <td>Kekalahan Jepang dalam perang</td>
+                            </tr>
+                            </tbody>
+                            </table>
+                            </div>
+                            </div>
+                            
+                            <div class="kartu-info">
+                            <h3 class="judul-kartu">
+                            <i class="fas fa-project-diagram"></i> Evolusi Strategi Jepang
+                            </h3>
+                            <p>
+                            Perubahan organisasi menunjukkan <span class="highlight">pergeseran strategi Jepang</span> 
+                            yang dipengaruhi oleh perkembangan perang dan respons rakyat Indonesia:
+                            </p>
+                            
+                            <div style="display: flex; flex-direction: column; gap: 1.5rem; margin: 1.5rem 0;">
+                            <div style="display: flex; align-items: flex-start;">
+                            <div style="background-color: #E53E3E; color: white; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-right: 1.2rem; flex-shrink: 0; font-family: 'Playfair Display', serif;">1</div>
+                            <div>
+                            <strong style="color: var(--warna-utama);">Fase Propaganda (3A)</strong><br>
+                            "Kami saudara Asia" → Pendekatan lunak untuk menarik simpati rakyat yang baru saja lepas dari Belanda
+                            </div>
+                            </div>
+                            
+                            <div style="display: flex; align-items: flex-start;">
+                            <div style="background-color: #3182CE; color: white; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-right: 1.2rem; flex-shrink: 0; font-family: 'Playfair Display', serif;">2</div>
+                            <div>
+                            <strong style="color: var(--warna-utama);">Fase Kemitraan (Putera)</strong><br>
+                            "Bekerja sama dengan elit lokal" → Pendekatan pragmatis setelah propaganda gagal, melibatkan tokoh nasional untuk legitimasi
+                            </div>
+                            </div>
+                            
+                            <div style="display: flex; align-items: flex-start;">
+                            <div style="background-color: #2D3748; color: white; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-right: 1.2rem; flex-shrink: 0; font-family: 'Playfair Display', serif;">3</div>
+                            <div>
+                            <strong style="color: var(--warna-utama);">Fase Mobilisasi Total (Jawa Hokokai)</strong><br>
+                            "Semua untuk perang" → Pendekatan represif saat Jepang terdesak, mengorbankan rakyat untuk mempertahankan diri
+                            </div>
+                            </div>
+                            </div>
+                            </div>
+                            
+                            <div class="kartu-info">
+                            <h3 class="judul-kartu">
+                            <i class="fas fa-lightbulb"></i> Refleksi dan Pelajaran Sejarah
+                            </h3>
+                            <p>
+                            Dari ketiga organisasi ini, kita dapat mengambil pelajaran berharga tentang strategi perjuangan dan dinamika kekuasaan:
+                            </p>
+                            
+                            <div class="grid-info">
+                            <div class="item-info">
+                            <span class="label-info">Strategi Perlawanan</span>
+                            Perlawanan tidak selalu berupa konfrontasi langsung, bisa melalui infiltrasi dan pemanfaatan ruang yang ada
+                            </div>
+                            <div class="item-info">
+                            <span class="label-info">Nasionalisme Pragmatis</span>
+                            Tokoh nasional mampu memanfaatkan situasi sulit untuk tujuan jangka panjang dengan strategi yang cerdas
+                            </div>
+                            <div class="item-info">
+                            <span class="label-info">Organisasi sebagai Senjata</span>
+                            Kemampuan berorganisasi adalah modal sosial yang berharga dalam perjuangan politik
+                            </div>
+                            <div class="item-info">
+                            <span class="label-info">Kepemimpinan Situasional</span>
+                            Kepemimpinan harus adaptif terhadap perubahan konteks politik yang dinamis
+                            </div>
+                            </div>
+                            </div>
+                            
+                            <div class="tanda-tangan">
+                            Analisis komparatif oleh: <span>Kelompok 2 XI-F</span>
+                            </div>
+                            </div>
+                            
+                            <!-- Kesimpulan -->
+                            <div class="kotak-kesimpulan">
+                            <h3 class="judul-kesimpulan">
+                            <i class="fas fa-graduation-cap"></i> Kesimpulan Historis
+                            </h3>
+                            <p>
+                            Organisasi sosial kemasyarakatan bentukan Jepang—Gerakan 3A, Putera, dan Jawa Hokokai—tidak dapat dilihat 
+                            sebagai sekadar alat propaganda semata. Ketiganya merepresentasikan <strong>arena pertarungan wacana dan 
+                            kepentingan</strong> yang kompleks antara penguasa pendudukan dengan elit nasional Indonesia.
+                            </p>
+                            <p style="margin-top: 1.2rem;">
+                            Dari Gerakan 3A yang gagal karena terlalu Jepang-sentris, Putera yang menjadi sarana strategis bagi 
+                            perjuangan nasional, hingga Jawa Hokokai yang represif di masa Jepang terdesak—ketiganya mencerminkan 
+                            <strong>dinamika politik yang terus berubah</strong> selama pendudukan Jepang. Ironisnya, organisasi yang 
+                            dibentuk untuk mengukuhkan kekuasaan Jepang justru menjadi <strong>batu pijakan penting menuju kemerdekaan 
+                            Indonesia</strong>.
+                            </p>
+                            <p style="margin-top: 1.2rem; font-style: italic;">
+                            "Sejarah menunjukkan bahwa bahkan dalam kondisi penindasan paling keras, ruang untuk perjuangan dan 
+                            pencerahan nasional selalu dapat diciptakan oleh mereka yang memiliki visi, strategi, dan keberanian."
+                            </p>
+                            </div>
+                            </div>
+                            
+                            <!-- Footer - DIUBAH SESUAI PERMINTAAN -->
+                            <div class="footer">
+                            <p><i class="fas fa-book"></i> <strong>Materi Sejarah Indonesia</strong> - Pendudukan Jepang 1942-1945</p>
+                            <p><i class="fas fa-users"></i> <strong>Kelompok 2 XI-F</strong></p>
+                            <p><small><i class="fas fa-exclamation-circle"></i> Sumber: Buku-buku sejarah Indonesia, artikel akademik, dan dokumen historis</small></p>
+                            </div>
+                            </div>
+                            
+                            <script>
+                            // Fungsi navigasi tab
+                            document.addEventListener('DOMContentLoaded', function() {
+                            const tombolMenu = document.querySelectorAll('.tombol-menu');
+                            const isiMenu = document.querySelectorAll('.isi-menu');
+                            
+                            tombolMenu.forEach(tombol => {
+                            tombol.addEventListener('click', () => {
+                            // Hapus kelas aktif dari semua tab dan konten
+                            tombolMenu.forEach(t => t.classList.remove('aktif'));
+                            isiMenu.forEach(konten => konten.classList.remove('aktif'));
+                            
+                            // Tambah kelas aktif ke tab yang diklik
+                            tombol.classList.add('aktif');
+                            
+                            // Tampilkan konten yang sesuai
+                            const menuId = tombol.getAttribute('data-menu');
+                            document.getElementById(menuId).classList.add('aktif');
+                            
+                            // Scroll ke atas konten (untuk mobile)
+                            document.querySelector('.area-konten').scrollIntoView({behavior: 'smooth', block: 'start'});
+                            });
+                            });
+                            
+                            // Animasi hover untuk kartu
+                            const kartuInfo = document.querySelectorAll('.kartu-info');
+                            kartuInfo.forEach(kartu => {
+                            kartu.addEventListener('mouseenter', function() {
+                            this.style.transform = 'translateY(-8px)';
+                            this.style.boxShadow = '0 15px 30px rgba(0, 0, 0, 0.12)';
+                            });
+                            
+                            kartu.addEventListener('mouseleave', function() {
+                            this.style.transform = 'translateY(0)';
+                            this.style.boxShadow = '0 6px 15px rgba(0, 0, 0, 0.06)';
+                            });
+                            });
+                            
+                            // Animasi muncul untuk item garis waktu
+                            const itemWaktu = document.querySelectorAll('.item-waktu');
+                            const observer = new IntersectionObserver((entries) => {
+                            entries.forEach(entry => {
+                            if(entry.isIntersecting) {
+                            setTimeout(() => {
+                            entry.target.style.opacity = '1';
+                            entry.target.style.transform = 'translateX(0)';
+                            }, 100);
+                            }
+                            });
+                            }, { threshold: 0.1 });
+                            
+                            itemWaktu.forEach(item => {
+                            item.style.opacity = '0';
+                            item.style.transform = 'translateX(-20px)';
+                            item.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                            observer.observe(item);
+                            });
+                            
+                            // Tambah efek ketik untuk judul utama (opsional)
+                            const judulUtama = document.querySelector('.judul-utama');
+                            const teksAsli = judulUtama.textContent;
+                            judulUtama.textContent = '';
+                            
+                            let i = 0;
+                            function ketikJudul() {
+                            if (i < teksAsli.length) {
+                            judulUtama.textContent += teksAsli.charAt(i);
+                            i++;
+                            setTimeout(ketikJudul, 50);
+                            }
+                            }
+                            
+                            // Mulai efek ketik setelah halaman dimuat
+                            setTimeout(ketikJudul, 500);
+                            });
+                            </script>
+                            </body>
+                            </html>
